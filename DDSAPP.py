@@ -34,3 +34,72 @@ calc_button.pack(padx=10, pady=10)
 
 ########
 myapp.mainloop()
+
+
+
+#Code from google 
+import tkinter as tk
+from tkinter import messagebox
+
+# Constants for the ticket rules
+SET_TICKET_AMOUNT = 50.00
+PER_MPH_FEE = 5.00
+SPEED_THRESHOLD = 50
+
+
+def calculate_ticket():
+  try:
+    # Get values from the input boxes
+    driver_name = name_entry.get().strip() or "Driver"
+    speed = float(speed_entry.get())
+
+    # Calculate the ticket based on your rules
+    if speed <= SPEED_THRESHOLD:
+      total_ticket = 0.00
+      status = f"{driver_name} was within the speed limit. No ticket!"
+    elif speed <= 51:
+      total_ticket = SET_TICKET_AMOUNT
+      status = f"{driver_name}'s Ticket Total: ${total_ticket:,.2f}"
+    else:
+      extra_mph = speed - 51
+      total_ticket = SET_TICKET_AMOUNT + (extra_mph * PER_MPH_FEE)
+      status = f"{driver_name}'s Ticket Total: ${total_ticket:,.2f}"
+
+    # Update the result label on the screen
+    result_label.config(text=status)
+
+  except ValueError:
+    messagebox.showerror(
+        "Invalid Input", "Please enter a valid number for speed."
+    )
+
+
+# --- Set up the GUI Window ---
+window = tk.Tk()
+window.title("Speeding Ticket Calculator")
+window.geometry("350x230")
+window.config(padx=20, pady=20)
+
+# Driver Name Input (Defaulting to Mia)
+tk.Label(window, text="Driver Name:").pack(anchor="w")
+name_entry = tk.Entry(window, width=30)
+name_entry.insert(0, "Mia")
+name_entry.pack(pady=(0, 10))
+
+# Speed Input
+tk.Label(window, text="Recorded Speed (mph):").pack(anchor="w")
+speed_entry = tk.Entry(window, width=30)
+speed_entry.pack(pady=(0, 15))
+
+# Calculate Button
+calc_button = tk.Button(
+    window, text="Calculate Ticket", command=calculate_ticket
+)
+calc_button.pack(pady=(0, 15))
+
+# Result Display
+result_label = tk.Label(window, text="", font=("Arial", 11, "bold"))
+result_label.pack()
+
+# Run the application
+window.mainloop()
