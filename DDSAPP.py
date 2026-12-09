@@ -1,4 +1,5 @@
 # Look over my code I made here for any mistakes please, or what can/should be altered.
+# The code looks good, the core of it seems to be finished, we just need some decoration and polish which is what ill can do a lot of - Robert
 import math
 import tkinter as tk
 
