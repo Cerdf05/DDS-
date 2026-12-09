@@ -1,3 +1,71 @@
+# Look over my code I made here for any mistakes please, or what can/should be altered.
+import math
+import tkinter as tk
+
+
+Ticket_Amount = 50.00
+Per_MPH = 10.00
+Speed_Threshold = 50
+Over_Speed = 51
+
+
+def calculate_ticket():
+    driver_name = name_entry.get().strip() or "Driver"
+
+    try:
+        speed = float(speed_entry.get())
+    except ValueError:
+        result_label.config(text="Enter a valid number for speed.")
+        return
+
+    if not math.isfinite(speed) or speed < 0:
+        result_label.config(text="Speed must be a non-negative number.")
+        return
+
+    if speed <= Speed_Threshold:
+        status = f"{driver_name} was within the speed limit. No ticket!"
+    else:
+        if speed <= Over_Speed:
+            total_ticket = Ticket_Amount
+        else:
+            extra_mph = speed - Over_Speed
+            total_ticket = Ticket_Amount + extra_mph * Per_MPH
+
+        status = f"{driver_name}'s Ticket Total: ${total_ticket:,.2f}"
+
+    result_label.config(text=status)
+
+
+myapp = tk.Tk()
+myapp.title("Speeding Ticket Calculator")
+myapp.geometry("350x260")
+
+frame = tk.Frame(myapp, bd=1, relief=tk.SUNKEN)
+frame.pack(padx=20, pady=20, fill="both", expand=True)
+
+tk.Label(frame, text="Driver Name:").pack(anchor="w", padx=10, pady=(10, 0))
+name_entry = tk.Entry(frame, width=30)
+name_entry.pack(padx=10, pady=(0, 10))
+
+tk.Label(frame, text="Recorded Speed (mph):").pack(anchor="w", padx=10)
+speed_entry = tk.Entry(frame, width=30)
+speed_entry.pack(padx=10, pady=(0, 10))
+
+calc_button = tk.Button(frame, text="Calculate Ticket", command=calculate_ticket)
+calc_button.pack(padx=10, pady=5)
+
+result_label = tk.Label(frame, text="", wraplength=280, justify="center")
+result_label.pack(padx=10, pady=10)
+
+myapp.mainloop()
+
+
+
+
+
+
+
+
 from tkinter import *
 
 myapp = Tk() #create a window 
@@ -103,3 +171,4 @@ result_label.pack()
 
 # Run the application
 window.mainloop()
+
