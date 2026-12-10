@@ -1,6 +1,25 @@
 """My version of the app, its rewritten using with a lot of it basically being the work we did in class.
-   All that's left to be done is to get the GUI for this working
+  GUI is now working, all that's really left is to make it look nice
 """
+
+from tkinter import *
+
+myapp = Tk() # create a window
+myapp.title("DDS App")
+myapp.geometry("640x480")
+myapp.config(padx=20, pady=20)
+frame = Frame(myapp,bd=1,relief='flat') # create the frame
+frame.pack() # put the frame inside
+
+resultLabel = Label(text="results......")
+resultLabel.pack()
+
+#from the other file
+
+Label(frame, text="Driver Name:").pack(anchor="w")
+name_entry = Entry(frame, width=30)
+name_entry.insert(0, "")
+name_entry.pack(pady=(0, 10))
 
 array2D = [ # we get their name, the speed they were doing, and the status
 ["John", 65, "unpaid"],
@@ -38,55 +57,46 @@ def ticketcost(speed):
         return "Court Required"
 
 
-def handleTicket(array2D): # you shouldn't use "While True:" here
-    driverName = input("Enter your name:")
-    driverRow = lookup(array2D, driverName) 
+current_row = -1
 
+def look_up():
+    global current_row
+    driverName = name_entry.get()              
+    current_row = lookup(array2D, driverName)   
 
-    if driverRow == -1:
-        print("No ticket found.")
+    if current_row == -1:
+        resultLabel.config(text="No ticket found.")  
     else:
-        print("Speed:", array2D[driverRow][speed])
-        fine = ticketcost(array2D[driverRow][speed])
-        print(f"fine:", fine)
-        print("Status:", array2D[driverRow][status])
+        fine = ticketcost(array2D[current_row][speed])  # unchanged
+        resultLabel.config(text=f"Speed: {array2D[current_row][speed]}, Fine: {fine}, Status: {array2D[current_row][status]}")
 
-        choice = input(
-                "What do you want to do? \n" #if theres time, i'd like to add a followup option to add a question about choosing a court date
-                "1: pay right now \n"
-                "2: Go to court \n"
-                )
-        if choice == "1":
-            array2D[driverRow][status] = "paid"
-            print("You have paid the fine")
-        elif choice == "2":
-            array2D[driverRow][status] = "court"
-            print("You have decided to go to court")
-        else:
-            print("Unknown choice.")
-            
-
-def checkStatus(array2D):
-    driverName = input("Enter your name: ")
-    driverRow = lookup(array2D, driverName)
-
-    if driverRow == -1:
-        print("No ticket found.")
+def pay():
+    global current_row
+    if current_row == -1:
+        resultLabel.config(text="Look up a driver first.")
     else:
-        print("Status:", array2D[driverRow][status])
-#main menu
-while True:
-    choice = input(
-        "1: Act \n"
-        "2: Check Status \n"
-        "X: Exit \n"
-    )
-    if choice == "1":
-        handleTicket(array2D)
-    elif choice == "2":
-        checkStatus(array2D)
-    elif choice == "X":
-        break
+        array2D[current_row][status] = "paid"
+        resultLabel.config(text="You have paid the fine.")
+
+def court():
+    global current_row
+    if current_row == -1:
+        resultLabel.config(text="Look up a driver first.")
     else:
-        print("Unknown choice.")
-        continue
+        array2D[current_row][status] = "court"
+        resultLabel.config(text="You have decided to go to court.")
+
+    
+
+
+
+########
+calcButton = Button(frame, text="Check Status", command=look_up)
+calcButton.pack(pady=(0, 15))
+
+payButton = Button(frame, text="Pay", command=pay)
+payButton.pack(pady=(0, 10))
+courtButton = Button(frame, text="Go to Court", command=court)
+courtButton.pack(pady=(0, 15))
+
+myapp.mainloop()
